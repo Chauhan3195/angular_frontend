@@ -7,34 +7,92 @@
       <div class="file-wrapper">
   
         <label class="file-btn">
-          Choose File
+          <span class="file-btn-title">Choose file(s)</span>
+          <span class="file-btn-subtitle">PDF</span>
           <input type="file" (change)="onFileSelected($event)" multiple hidden />
         </label>
       
-        <div class="file-name">
+        <div class="file-name" [class.placeholder]="files.length === 0">
           {{ files.length > 0 ? files[files.length - 1].name : 'No file chosen' }}
         </div>
       
       </div>
-      <button class="primary-btn" (click)="uploadFiles()">Upload PDF</button>
+      <button class="primary-btn" (click)="uploadFiles()"  [disabled]="uploading">
+  
+        {{ uploading ? 'Uploading...' : 'Upload PDF' }}</button>
 
       <!-- <div id="uploadLoader" *ngIf="uploading">
         Uploading...
       </div> -->
 
-      <ul class="list">
-        <li *ngFor="let file of files">{{ file.name }}</li>
-      </ul>
-
-      <div class="upload-info">
-        Uploaded files
+      <div class="upload-header">
+        <span>Uploaded files</span>
+        <span class="badge">{{ uploadedFileNames.length }}</span>
       </div>
+
+      <ul class="list">
+        <li *ngFor="let file of uploadedFileNames">{{ file }}
+          <button class="delete-file-btn" (click)="deleteUploadedFile(file)" title="Delete file">
+            🗑️
+          </button>
+        </li>
+      </ul>
     </div>
+
+    <!-- HEADER ROW -->
+    <div class="panel-title panel-title-row">
+      <span>Chat History</span>
+
+      <button class="ghost-btn" (click)="clearAllChats()" title="Clear all chats">
+        Clear
+      </button>
+    </div>
+
+    <!-- NEW CHAT BUTTON -->
+    <!-- <div class="new-chat-wrapper">
+      <button class="icon-add-btn" (click)="createNewChat()" title="Add New Chat">
+        +
+      </button>
+    </div> -->
+    <div class="new-chat-wrapper">
+      <button class="new-chat-btn" (click)="createNewChat()">
+        <span class="plus-icon">+</span>
+        <span class="text">New Chat</span>
+      </button>
+    </div>
+
+    <!-- CHAT LIST -->
+    <ul class="list">
+      <li 
+        *ngFor="let chat of chats"
+        class="chat-item"
+        [class.active]="chat.id === activeChatId">
+    
+        <!-- LEFT: title -->
+        <span class="chat-title" (click)="selectChat(chat)">
+          {{ chat.title }}
+        </span>
+    
+        <!-- RIGHT: delete -->
+        <button 
+          class="delete-btn" 
+          (click)="deleteChat(chat, $event)">
+          🗑️
+        </button>
+    
+      </li>
+    </ul>
   </aside>
 
   <!-- ✅ Right Chat Area -->
   <main class="chat-area">
-    
+    <div class="header">
+      <h1 class="title">
+        🤖 Chatbot 
+        <span class="tech-tag">Vector & Vectorless Search</span>
+      </h1>
+      <p class="subtitle">Ask questions and get instant AI responses!</p>
+    </div>
     <div class="chat-box">
       <div class="messages">
         <div class="message"*ngFor="let msg of messages"
